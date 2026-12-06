@@ -1,0 +1,48 @@
+name: ios
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "ios/**"
+      - "web/**"
+      - "scripts/sync_web.py"
+      - ".github/workflows/ios.yml"
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate web prompts (optional)
+        run: python3 scripts/gen_web_prompts.py || true
+
+      - name: Sync web assets
+        run: python3 scripts/sync_web.py
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: cd ios && xcodegen generate
+
+      - name: Build unsigned app
+        run: |
+          cd ios
+          xcodebuild -project PortraitNotes.xcodeproj -scheme PortraitNotes \
+            -configuration Release -sdk iphoneos -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+
+      - name: Package IPA
+        run: |
+          cd ios
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/PortraitNotes.app Payload/
+          zip -rq PortraitNotes-unsigned.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PortraitNotes-unsigned-ipa
+          path: ios/PortraitNotes-unsigned.ipa
+          if-no-files-found: error
