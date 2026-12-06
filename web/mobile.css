@@ -1,0 +1,229 @@
+/* 手机适配：iPhone 17 / 17 Pro / 任意 390–440pt 宽机型
+   叠在 styles.css 后面，只做覆盖，不改原布局。 */
+
+:root {
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+textarea,
+select {
+  font-size: 16px; /* 防 iOS 聚焦时自动放大 */
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+@media (max-width: 520px) {
+  .site-header,
+  .app,
+  .site-footer {
+    width: 100%;
+    padding-left: calc(14px + var(--sal));
+    padding-right: calc(14px + var(--sar));
+    box-sizing: border-box;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    background: rgba(244, 239, 229, 0.92);
+    border-bottom: 1px solid var(--line);
+    padding-top: calc(10px + var(--sat));
+    padding-bottom: 10px;
+  }
+
+  .brand-text strong { font-size: 18px; }
+  .brand-text em { display: none; }
+
+  .header-right {
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .engine-pill {
+    max-width: 34vw;
+    padding: 5px 8px;
+    font-size: 9px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .engine-pill #engineText {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .icon-btn,
+  .balance-btn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .balance-btn { padding: 8px 10px; font-size: 12px; }
+
+  .app { padding-top: 18px; }
+
+  .hero {
+    gap: 14px;
+    padding-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: 34px;
+    line-height: 1.16;
+  }
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    margin-bottom: 10px;
+  }
+  .hero-side p {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+  .steps { gap: 12px; margin-top: 12px; }
+  .step b { font-size: 14px; }
+  .step span { font-size: 10px; }
+
+  .workspace { gap: 22px; }
+
+  .image-stage { aspect-ratio: auto; max-height: none; }
+  .image-stage img {
+    max-height: 52vh;
+    object-fit: contain;
+  }
+  .dropzone { padding: 20px; }
+  .drop-title { font-size: 19px; }
+
+  /* 分析按钮常驻在拇指能碰到的地方 */
+  .controls {
+    position: sticky;
+    bottom: calc(8px + var(--sab));
+    z-index: 40;
+    margin: 0 -4px;
+    padding: 10px;
+    border-radius: 14px;
+    background: rgba(244, 239, 229, 0.94);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 -6px 22px rgba(30, 28, 24, 0.08);
+    gap: 10px;
+  }
+  .segmented button {
+    padding: 10px 6px;
+    font-size: 12px;
+  }
+  .primary-btn {
+    height: 50px;
+    font-size: 15px;
+    border-radius: 12px;
+  }
+
+  .result-col {
+    padding-left: 0;
+    border-left: 0;
+    min-height: 0;
+  }
+  .result-title { font-size: 26px; line-height: 1.22; }
+  .result-summary { font-size: 13.5px; line-height: 1.8; }
+  .result-head { gap: 10px; }
+  .tag-row { flex-wrap: wrap; gap: 6px; }
+  .person-grid { grid-template-columns: 1fr; gap: 20px; }
+  .dimension-grid { grid-template-columns: 1fr; }
+
+  .narrative-block { margin-top: 24px; padding-top: 20px; }
+  .narrative {
+    font-size: 15px;
+    line-height: 1.95;
+  }
+
+  .clarify-panel,
+  .body-block,
+  .plot-panel {
+    border-radius: 12px;
+  }
+
+  .body-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .body-actions .ghost-btn {
+    width: 100%;
+    height: 42px;
+    font-size: 13px;
+  }
+
+  .result-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .result-actions .spacer { display: none; }
+  .result-actions button {
+    height: 44px;
+    font-size: 13px;
+  }
+
+  /* 弹窗变成底部抽屉，占满宽度，避开 Home 条 */
+  .modal {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .modal-card {
+    width: 100%;
+    max-width: none;
+    max-height: 92dvh;
+    overflow-y: auto;
+    border-radius: 18px 18px 0 0;
+    padding: 16px 14px calc(16px + var(--sab));
+    -webkit-overflow-scrolling: touch;
+  }
+  .modal-card-sm { max-width: none; }
+  .modal-head h2 { font-size: 22px; }
+  .modal-actions {
+    position: sticky;
+    bottom: 0;
+    margin-top: 16px;
+    padding-top: 14px;
+    background: linear-gradient(to top, var(--paper) 78%, transparent);
+  }
+  .modal-actions button {
+    min-height: 44px;
+    flex: 1;
+  }
+
+  .engine-choice { grid-template-columns: 1fr; }
+  .field-row { grid-template-columns: 1fr; }
+
+  .sample-row { gap: 8px; }
+  .site-footer {
+    padding-bottom: calc(14px + var(--sab));
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .plot-panel textarea,
+  .plot-input {
+    min-height: 110px;
+  }
+}
